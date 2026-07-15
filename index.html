@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MayaDesk workplace productivity assistant prototype.">
+  <title>MayaDesk | Workplace Productivity Assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="logo">
+        <div class="logo-circle" aria-hidden="true">M</div>
+        <div><h1>MayaDesk</h1><p class="tagline">Work smarter. Stay organised.</p></div>
+      </div>
+      <p class="description">An AI-powered workplace productivity assistant for drafting emails, turning meeting notes into action, and planning a focused day.</p>
+    </header>
+
+    <section class="features" aria-label="Choose an assistant feature">
+      <button class="card active" type="button" data-mode="email"><span class="icon">✉️</span><span>Email Generator</span><small>Draft a professional message</small></button>
+      <button class="card" type="button" data-mode="meeting"><span class="icon">📝</span><span>Meeting Summariser</span><small>Find decisions and action items</small></button>
+      <button class="card" type="button" data-mode="tasks"><span class="icon">✅</span><span>Task Planner</span><small>Prioritise your workday</small></button>
+    </section>
+
+    <section class="assistant" aria-labelledby="assistant-title">
+      <h2 id="assistant-title">Ask MayaDesk</h2>
+      <p id="modeHelp" class="mode-help">Describe the email you need to send, including its purpose and key details.</p>
+      <div id="emailOptions" class="options-grid">
+        <label>Email tone
+          <select id="tone"><option value="formal">Formal</option><option value="informal">Friendly</option><option value="persuasive">Persuasive</option></select>
+        </label>
+        <label>Audience
+          <select id="audience"><option value="manager">Manager</option><option value="client">Client</option><option value="team">Team</option></select>
+        </label>
+      </div>
+      <label for="userInput" id="inputLabel">What would you like the email to say?</label>
+      <textarea id="userInput" placeholder="Example: Request annual leave from 12 to 16 August because I am travelling."></textarea>
+      <div class="buttons">
+        <button id="generateButton" type="button">✨ Generate response</button>
+        <button id="clearButton" class="clear-btn" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="response-card" aria-live="polite">
+      <div class="response-heading"><h2>MayaDesk response</h2><button id="copyButton" class="copy-btn" type="button">Copy response</button></div>
+      <div id="response">Choose a feature above, add your details, then select “Generate response”.</div>
+    </section>
+
+    <details class="prompt-card">
+      <summary>View the AI prompt strategy</summary>
+      <p id="promptPreview">Your prompt will appear here when you generate a response.</p>
+      <div class="ai-actions">
+        <button id="copyPromptButton" class="secondary-btn" type="button">Copy AI prompt</button>
+        <button id="openChatButton" class="secondary-btn" type="button">Open ChatGPT</button>
+      </div>
+      <p class="ai-note">No API key is needed: copy the prompt, open ChatGPT, paste it, and use the real AI result in your demo.</p>
+    </details>
+
+    <aside class="responsible-ai">
+      <strong>Responsible AI:</strong> MayaDesk provides a draft, not a final decision. Check facts, names, dates and tone before sending. Do not enter confidential, personal or sensitive company information.
+    </aside>
+    <footer>© 2026 MayaDesk | Designed by Sumaya</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
